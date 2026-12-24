@@ -518,6 +518,14 @@
   .step-body h3{color:var(--white); font-size:1.12rem; margin-bottom:8px;}
   .step-body p{color:rgba(244,246,231,0.82); font-size:0.96rem; max-width:600px;}
 
+  /* ===== Fases da mulher ===== */
+  .phases{background:var(--white);}
+  .phases .cards-grid{grid-template-columns:repeat(3,1fr);}
+  .phases .card{background:var(--cream); box-shadow:none; display:grid; grid-template-columns:52px 1fr; column-gap:18px; align-items:start; padding:26px 24px;}
+  .phases .card .icon{grid-row:span 2; margin:0;}
+  .phases .card h3{margin-bottom:4px;}
+  @media (max-width:900px){ .phases .cards-grid{grid-template-columns:1fr;} }
+
   /* ===== Planos ===== */
   .plans{background:var(--cream);}
   .plans-grid{
@@ -793,6 +801,17 @@
   /* ===== Utilidades ===== */
   .section-head{max-width:640px;}
   .section-head.center{margin:0 auto; text-align:center;}
+
+  /* ===== Ajustes de exibição ===== */
+  .nav-wrap{padding:14px 24px;}
+  .brand img{height:46px; width:46px; background:var(--purple-deep); border-radius:12px;}
+  @media (min-width:901px){ nav.main-nav .btn{display:none;} }
+  @media (max-width:900px){ nav.main-nav:not(.open){display:none;} }
+  @media (max-width:800px){
+    .about-grid{grid-template-columns:1fr; gap:36px;}
+    .about-photo{aspect-ratio:1/1;}
+    .btn{white-space:normal; text-align:center; justify-content:center;}
+  }
 </style>
 </head>
 <body>
@@ -991,6 +1010,39 @@
           <p>Sua evolução é monitorada durante o ciclo. Feedbacks, ajustes e suporte sempre que precisar, pelo app ou WhatsApp.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FASES DA MULHER ===================== -->
+<section class="phases" id="fases">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Saúde da mulher</span>
+      <h2>Acompanhamento para cada fase da sua vida</h2>
+      <p style="color:var(--green-deep); max-width:560px;">Sou pós-graduada em Saúde da Mulher e adapto o treino ao momento que você está vivendo.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.300a4.300 4.300 0 0 1 7.500 2.700C19.500 15.400 12 20 12 20Z"/></svg></div>
+        <h3>Gestação</h3>
+        <p>Treino adaptado a cada trimestre, com liberação médica.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/></svg></div>
+        <h3>Pós-parto</h3>
+        <p>Retorno gradual, no tempo do seu corpo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg></div>
+        <h3>Climatério e menopausa</h3>
+        <p>Força para cuidar dos músculos, dos ossos e da disposição.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px;">
+      <a href="https://wa.me/message/UFRMAZNPM3UDL1" class="btn btn-outline-dark" target="_blank" rel="noopener">Conversar sobre a minha fase</a>
     </div>
   </div>
 </section>
@@ -1204,7 +1256,7 @@
         <div class="faq-answer">Tudo fica disponível no app MFIT, com vídeo explicativo de cada exercício e acesso pelo celular, a qualquer hora e lugar.</div>
       </details>
       <details class="faq-item" name="faq">
-        <summary>Treino em academia sem todos os equipamentos. Funciona pra mim?</summary>
+        <summary>Treino em academia sem todos os equipamentos. Funciona pra mim?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-answer">Sim. O plano é adaptado à realidade do seu ambiente de treino, seja academia completa, de prédio ou em casa.</div>
       </details>
       <details class="faq-item" name="faq">
@@ -1218,6 +1270,10 @@
       <details class="faq-item" name="faq">
         <summary>Preciso ter experiência com musculação?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-answer">Não. Atendo desde o nível iniciante até avançado, sempre respeitando seu ponto de partida.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Estou grávida ou no pós-parto. Posso treinar com você?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer">Sim, com a liberação do seu médico. O treino é adaptado à sua fase, ao seu histórico e a como você está se sentindo, com ajustes ao longo do acompanhamento.</div>
       </details>
     </div>
   </div>
