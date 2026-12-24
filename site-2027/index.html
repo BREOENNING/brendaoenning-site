@@ -486,53 +486,37 @@
   .process h2{color:var(--white);}
   .process .eyebrow{color:var(--green-bright);}
   .process-list{
-    list-style:none; margin:56px 0 0; padding:0;
-    display:grid; grid-template-columns:repeat(3,1fr); gap:56px 0;
+    margin-top:52px;
+    position:relative;
   }
-  .process-step{position:relative; text-align:center; padding:0 26px;}
-  /* linha pontilhada que liga um passo ao outro */
-  .process-step:not(:nth-child(3n))::after{
-    content:""; position:absolute; top:47px;
-    left:calc(50% + 62px); width:calc(100% - 124px);
-    border-top:2px dashed rgba(34,193,119,0.55);
+  .process-list::before{
+    content:"";
+    position:absolute;
+    left:27px; top:10px; bottom:10px;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, var(--green-bright) 0 8px, transparent 8px 16px);
   }
-  .step-icon{
-    position:relative; width:96px; height:96px; margin:0 auto 22px;
-    border-radius:50%;
-    background:rgba(161,119,214,0.2);
-    border:1.5px solid rgba(161,119,214,0.6);
-    display:flex; align-items:center; justify-content:center;
+  .process-step{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:24px;
+    padding-bottom:44px;
+    position:relative;
   }
-  .step-icon svg{width:44px; height:44px; stroke:var(--cream);}
+  .process-step:last-child{padding-bottom:0;}
   .step-num{
-    position:absolute; top:-4px; right:-4px;
-    width:32px; height:32px; border-radius:50%;
-    background:var(--green-bright); color:var(--green-deep);
-    font-family:var(--font-display); font-weight:700; font-size:1rem;
+    width:56px; height:56px;
+    border-radius:50%;
+    background:var(--green-bright);
+    color:var(--green-deep);
+    font-family:var(--font-display);
+    font-weight:700;
     display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem;
+    z-index:1;
   }
-  .step-body h3{color:var(--white); font-size:1.25rem; margin-bottom:8px;}
-  .step-body p{color:rgba(244,246,231,0.85); font-size:1rem; max-width:290px; margin:0 auto;}
-  @media (max-width:800px){
-    .process-list{grid-template-columns:1fr; gap:34px;}
-    .process-step{display:grid; grid-template-columns:76px 1fr; gap:20px; align-items:center; text-align:left; padding:0;}
-    .step-icon{width:76px; height:76px; margin:0;}
-    .step-icon svg{width:36px; height:36px;}
-    .step-num{width:28px; height:28px; font-size:0.9rem;}
-    .step-body p{max-width:none;}
-    .process-step:not(:last-child)::after{
-      display:block; top:calc(50% + 44px); left:37px; width:0; height:calc(100% - 68px);
-      border-top:0; border-left:2px dashed rgba(34,193,119,0.55);
-    }
-  }
-
-  /* ===== Fases da mulher ===== */
-  .phases{background:var(--white);}
-  .phases .cards-grid{grid-template-columns:repeat(3,1fr);}
-  .phases .card{background:var(--cream); box-shadow:none; display:grid; grid-template-columns:52px 1fr; column-gap:18px; align-items:start; padding:26px 24px;}
-  .phases .card .icon{grid-row:span 2; margin:0;}
-  .phases .card h3{margin-bottom:4px;}
-  @media (max-width:900px){ .phases .cards-grid{grid-template-columns:1fr;} }
+  .step-body h3{color:var(--white); font-size:1.12rem; margin-bottom:8px;}
+  .step-body p{color:rgba(244,246,231,0.82); font-size:0.96rem; max-width:600px;}
 
   /* ===== Planos ===== */
   .plans{background:var(--cream);}
@@ -809,17 +793,6 @@
   /* ===== Utilidades ===== */
   .section-head{max-width:640px;}
   .section-head.center{margin:0 auto; text-align:center;}
-
-  /* ===== Ajustes de exibição ===== */
-  .nav-wrap{padding:14px 24px;}
-  .brand img{height:46px; width:46px; background:var(--purple-deep); border-radius:12px;}
-  @media (min-width:901px){ nav.main-nav .btn{display:none;} }
-  @media (max-width:900px){ nav.main-nav:not(.open){display:none;} }
-  @media (max-width:800px){
-    .about-grid{grid-template-columns:1fr; gap:36px;}
-    .about-photo{aspect-ratio:1/1;}
-    .btn{white-space:normal; text-align:center; justify-content:center;}
-  }
 </style>
 </head>
 <body>
@@ -975,82 +948,49 @@
       <h2>Como funciona a consultoria</h2>
     </div>
 
-    <ol class="process-list">
-      <li class="process-step reveal">
-        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.500" width="16" height="17" rx="3"/><path d="M8 9l1.500 1.500L12 8M14.500 9.300H17M8 15l1.500 1.500L12 14M14.500 15.300H17"/></svg><span class="step-num">1</span></div>
+    <div class="process-list">
+      <div class="process-step reveal">
+        <div class="step-num">1</div>
         <div class="step-body">
           <h3>Você escolhe o plano</h3>
-          <p>Mensal, trimestral ou semestral.</p>
+          <p>Mensal, trimestral ou semestral — o que fizer mais sentido pra você agora.</p>
         </div>
-      </li>
-      <li class="process-step reveal">
-        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.500H6.500a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-12a2 2 0 0 0-2-2H15"/><rect x="9" y="3" width="6" height="3.500" rx="1.200"/><path d="M8.500 11.500h7M8.500 15.500h4.500"/></svg><span class="step-num">2</span></div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">2</div>
         <div class="step-body">
           <h3>Anamnese completa</h3>
-          <p>Você me conta sua rotina, seus objetivos, seu histórico e suas limitações.</p>
+          <p>Você preenche uma avaliação detalhada: rotina, objetivos, histórico, nível de treino e limitações — sempre olhando para o seu corpo dentro da saúde da mulher. É aqui que eu entendo suas dores e o que realmente é preciso para o seu treino.</p>
         </div>
-      </li>
-      <li class="process-step reveal">
-        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.800" r="2.100"/><path d="M12 9.500v6M7.500 10.500c3 -1.300 6-1.300 9 0M12 15.500l-2.500 5.500M12 15.500l2.500 5.500"/><path d="M4 3v18M20 3v18" stroke-dasharray="1.500 3"/></svg><span class="step-num">3</span></div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">3</div>
         <div class="step-body">
           <h3>Avaliação postural</h3>
-          <p>Identifico desequilíbrios e compensações antes de montar o treino.</p>
+          <p>Analiso sua postura para identificar desequilíbrios e compensações antes de montar o seu treino.</p>
         </div>
-      </li>
-      <li class="process-step reveal">
-        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span class="step-num">4</span></div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">4</div>
         <div class="step-body">
           <h3>Protocolo personalizado</h3>
-          <p>Exercícios pensados pra você, com progressão planejada a cada fase.</p>
+          <p>Sequência de exercícios pensada pra você, com progressão planejada — cada fase construída a partir da anterior, respeitando sua evolução e seus objetivos.</p>
         </div>
-      </li>
-      <li class="process-step reveal">
-        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.800 9.200v5l4-2.500zM11 18.700h2"/></svg><span class="step-num">5</span></div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">5</div>
         <div class="step-body">
-          <h3>Treino no celular</h3>
-          <p>Séries, repetições e vídeo de cada exercício no app MFIT.</p>
+          <h3>Seu treino chega no celular</h3>
+          <p>Tudo pelo app MFIT: exercícios, séries, repetições, vídeos explicativos e orientações.</p>
         </div>
-      </li>
-      <li class="process-step reveal">
-        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.500a8 8 0 0 1-11.800 7L4 20l1.500-4.500A8 8 0 1 1 20.500 11.500Z"/><path d="M9 11.800l2.200 2.200 4-4.200"/></svg><span class="step-num">6</span></div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">6</div>
         <div class="step-body">
           <h3>Acompanhamento contínuo</h3>
-          <p>Feedback, ajustes e suporte direto comigo pelo app ou WhatsApp.</p>
+          <p>Sua evolução é monitorada durante o ciclo. Feedbacks, ajustes e suporte sempre que precisar, pelo app ou WhatsApp.</p>
         </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ===================== FASES DA MULHER ===================== -->
-<section class="phases" id="fases">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Saúde da mulher</span>
-      <h2>Acompanhamento para cada fase da sua vida</h2>
-      <p style="color:var(--green-deep); max-width:560px;">Sou pós-graduada em Saúde da Mulher e adapto o treino ao momento que você está vivendo.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.300a4.300 4.300 0 0 1 7.500 2.700C19.500 15.400 12 20 12 20Z"/></svg></div>
-        <h3>Gestação</h3>
-        <p>Treino adaptado a cada trimestre, com liberação médica.</p>
       </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/></svg></div>
-        <h3>Pós-parto</h3>
-        <p>Retorno gradual, no tempo do seu corpo.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg></div>
-        <h3>Climatério e menopausa</h3>
-        <p>Força para cuidar dos músculos, dos ossos e da disposição.</p>
-      </div>
-    </div>
-
-    <div style="margin-top:36px;">
-      <a href="https://wa.me/message/UFRMAZNPM3UDL1" class="btn btn-outline-dark" target="_blank" rel="noopener">Conversar sobre a minha fase</a>
     </div>
   </div>
 </section>
@@ -1264,7 +1204,7 @@
         <div class="faq-answer">Tudo fica disponível no app MFIT, com vídeo explicativo de cada exercício e acesso pelo celular, a qualquer hora e lugar.</div>
       </details>
       <details class="faq-item" name="faq">
-        <summary>Treino em academia sem todos os equipamentos. Funciona pra mim?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <summary>Treino em academia sem todos os equipamentos. Funciona pra mim?</summary>
         <div class="faq-answer">Sim. O plano é adaptado à realidade do seu ambiente de treino, seja academia completa, de prédio ou em casa.</div>
       </details>
       <details class="faq-item" name="faq">
@@ -1278,10 +1218,6 @@
       <details class="faq-item" name="faq">
         <summary>Preciso ter experiência com musculação?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-answer">Não. Atendo desde o nível iniciante até avançado, sempre respeitando seu ponto de partida.</div>
-      </details>
-      <details class="faq-item" name="faq">
-        <summary>Estou grávida ou no pós-parto. Posso treinar com você?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer">Sim, com a liberação do seu médico. O treino é adaptado à sua fase, ao seu histórico e a como você está se sentindo, com ajustes ao longo do acompanhamento.</div>
       </details>
     </div>
   </div>
