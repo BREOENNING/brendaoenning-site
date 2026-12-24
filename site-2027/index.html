@@ -518,6 +518,12 @@
   .step-body h3{color:var(--white); font-size:1.12rem; margin-bottom:8px;}
   .step-body p{color:rgba(244,246,231,0.82); font-size:0.96rem; max-width:600px;}
 
+  /* ===== Fases da mulher ===== */
+  .phases{background:var(--white);}
+  .phases .cards-grid{grid-template-columns:repeat(3,1fr);}
+  .phases .card{background:var(--cream); box-shadow:none;}
+  @media (max-width:900px){ .phases .cards-grid{grid-template-columns:1fr;} }
+
   /* ===== Planos ===== */
   .plans{background:var(--cream);}
   .plans-grid{
@@ -995,6 +1001,39 @@
   </div>
 </section>
 
+<!-- ===================== FASES DA MULHER ===================== -->
+<section class="phases" id="fases">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Saúde da mulher</span>
+      <h2>Acompanhamento para cada fase da sua vida</h2>
+      <p style="color:var(--green-deep); max-width:560px;">O seu corpo muda, e o treino precisa mudar junto. Sou pós-graduada em Saúde da Mulher e adapto o seu treino ao momento que você está vivendo.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.300a4.300 4.300 0 0 1 7.500 2.700C19.500 15.400 12 20 12 20Z"/></svg></div>
+        <h3>Gestação</h3>
+        <p>Treino adaptado a cada trimestre, com foco em força, conforto e segurança para você e para o bebê. Sempre com a liberação do seu obstetra.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/></svg></div>
+        <h3>Pós-parto</h3>
+        <p>Retorno gradual, no tempo do seu corpo, com atenção ao abdômen, ao assoalho pélvico e à rotina real de quem tem um bebê em casa.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg></div>
+        <h3>Climatério e menopausa</h3>
+        <p>Treino de força para ajudar a preservar músculos e ossos e a manter a disposição, respeitando os sintomas e as mudanças dessa fase.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px;">
+      <a href="https://wa.me/message/UFRMAZNPM3UDL1" class="btn btn-outline-dark" target="_blank" rel="noopener">Conversar sobre a minha fase</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== PLANOS ===================== -->
 <section class="plans" id="planos">
   <div class="container">
@@ -1218,6 +1257,10 @@
       <details class="faq-item" name="faq">
         <summary>Preciso ter experiência com musculação?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-answer">Não. Atendo desde o nível iniciante até avançado, sempre respeitando seu ponto de partida.</div>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Estou grávida ou no pós-parto. Posso treinar com você?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer">Sim, com a liberação do seu médico. O treino é adaptado à sua fase, ao seu histórico e a como você está se sentindo, com ajustes ao longo do acompanhamento.</div>
       </details>
     </div>
   </div>
