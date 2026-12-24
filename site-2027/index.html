@@ -163,14 +163,15 @@
   .plan{display:flex; flex-direction:column; background:var(--white); border-radius:var(--radius); padding:34px 30px 30px;}
   .plan h3{font-size:1.3rem; font-weight:600;}
   .plan .time{font-size:0.92rem; margin:4px 0 0;}
-  .plan .price{color:var(--purple-deep); font-size:2.5rem; font-weight:500; letter-spacing:-0.03em; line-height:1.1; margin:26px 0 6px; font-variant-numeric:tabular-nums;}
-  .plan .pay{font-size:0.88rem; margin:0; min-height:3.4em;}
+  .plan .price{color:var(--purple-deep); font-size:clamp(2rem, 3vw, 2.4rem); font-weight:500; letter-spacing:-0.03em; line-height:1.1; margin:26px 0 8px; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .plan .pay{font-size:0.88rem; margin:0;}
+  .plan .eq{font-size:0.95rem; font-weight:600; color:var(--purple-deep); margin:0 0 4px;}
   .plan ul{border-top:1px solid var(--line); margin:18px 0 28px; padding-top:14px;}
   .plan li{position:relative; padding:7px 0 7px 28px; font-size:0.95rem;}
   .plan .btn{margin-top:auto;}
-  .plan .tag{display:block; font-size:0.86rem; font-weight:600; min-height:1.7em; margin-bottom:6px;}
+  .plan .tag{display:block; font-size:0.86rem; font-weight:600; color:#7A4DB5; margin-bottom:6px;}
   .plan.best{background:var(--purple-deep); color:rgba(244,246,231,0.9);}
-  .plan.best h3, .plan.best .price{color:var(--cream);}
+  .plan.best h3, .plan.best .price, .plan.best .eq{color:var(--cream);}
   .plan.best .tag{color:var(--lilac-on-dark);}
   .plan.best ul{border-color:rgba(244,246,231,0.22);}
 
@@ -245,8 +246,6 @@
     .main-nav a:not(.btn){font-size:1.05rem; padding:14px 0; border-bottom:1px solid var(--line);}
     .main-nav .btn{margin-top:20px; min-height:52px;}
     .plans-grid{grid-template-columns:1fr; max-width:520px; margin:0 auto;}
-    .plan .tag:empty{display:none;}
-    .plan .pay{min-height:0;}
     .steps{grid-template-columns:1fr 1fr;}
     .faq .container{grid-template-columns:1fr;}
     /* resultados e depoimentos deslizam para o lado */
@@ -360,7 +359,7 @@
   </div>
 </section>
 
-<!-- ===== PLANOS (valores 2027: trocar "R$ 000") ===== -->
+<!-- ===== PLANOS (valores 2027) ===== -->
 <section class="plans" id="planos">
   <div class="container">
     <div class="head center reveal">
@@ -369,10 +368,11 @@
     </div>
     <div class="plans-grid">
       <div class="plan reveal">
-        <span class="tag"></span>
+        <span class="tag">Nova opção</span>
         <h3>Plano Mensal</h3>
         <p class="time">Válido por 30 dias</p>
-        <div class="price">R$ 000</div>
+        <div class="price">R$&nbsp;229,90</div>
+        <p class="eq">30 dias de acompanhamento</p>
         <p class="pay">Pix ou cartão (com acréscimo)</p>
         <ul>
           <li class="check">1 protocolo de treino</li>
@@ -381,24 +381,26 @@
         </ul>
         <a href="https://wa.me/message/UFRMAZNPM3UDL1" target="_blank" rel="noopener" class="btn btn-line">Escolher o mensal</a>
       </div>
-      <div class="plan reveal">
-        <span class="tag"></span>
+      <div class="plan best reveal">
+        <span class="tag">Minha recomendação principal</span>
         <h3>Plano Trimestral</h3>
         <p class="time">Válido por 90 dias</p>
-        <div class="price">R$ 000</div>
+        <div class="price">R$&nbsp;597,00</div>
+        <p class="eq">Equivale a R$ 199,00 por mês</p>
         <p class="pay">Pix ou cartão (até 3x, com acréscimo)</p>
         <ul>
           <li class="check">1 protocolo de treino</li>
           <li class="check">Acompanhamento completo</li>
           <li class="check">Suporte via app e WhatsApp</li>
         </ul>
-        <a href="https://wa.me/message/UFRMAZNPM3UDL1" target="_blank" rel="noopener" class="btn btn-line">Escolher o trimestral</a>
+        <a href="https://wa.me/message/UFRMAZNPM3UDL1" target="_blank" rel="noopener" class="btn btn-light">Escolher o trimestral</a>
       </div>
-      <div class="plan best reveal">
+      <div class="plan reveal">
         <span class="tag">Melhor custo-benefício</span>
         <h3>Plano Semestral</h3>
         <p class="time">Válido por 180 dias</p>
-        <div class="price">R$ 000</div>
+        <div class="price">R$&nbsp;1.097,00</div>
+        <p class="eq">Equivale a R$ 182,83 por mês</p>
         <p class="pay">Pix ou cartão (até 6x, com acréscimo)</p>
         <ul>
           <li class="check">2 protocolos de treino</li>
@@ -406,7 +408,7 @@
           <li class="check">Suporte via app e WhatsApp</li>
           <li class="check">Revisão entre ciclos</li>
         </ul>
-        <a href="https://wa.me/message/UFRMAZNPM3UDL1" target="_blank" rel="noopener" class="btn btn-light">Escolher o semestral</a>
+        <a href="https://wa.me/message/UFRMAZNPM3UDL1" target="_blank" rel="noopener" class="btn btn-line">Escolher o semestral</a>
       </div>
     </div>
   </div>
